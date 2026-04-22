@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Event Validation Demo</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(120deg, #ff0000, #004cff, #a2ff00);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .box {
+            background: white;
+            padding: 30px;
+            width: 380px;
+            border-radius: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #444;
+        }
+
+        .editable {
+            background: #f1f1f1;
+            padding: 12px;
+            border-radius: 10px;
+            margin-top: 15px;
+            outline: none;
+            border: 2px solid transparent;
+            transition: 0.3s;
+        }
+
+        .editable:focus {
+            border-color: #ff7eb3;
+            background: #fff;
+        }
+
+        .error {
+            color: red;
+            font-size: 12px;
+        }
+
+        .error {
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(to right, #36d1dc, #5b86e5);
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: linear-gradient(to right, #ff758c, #ff7eb3);
+        }
+    </style>
+</head>
+
+<body>
+<div class="box">
+    <h2>Enter Details</h2>
+
+    <!-- Name -->
+    <div contenteditable="true" id="name" class="editable" onblur="checkName()">
+        Enter Name
+    </div>
+    <div id="nameError" class="error"></div>
+
+    <!-- Email -->
+    <div contenteditable="true" id="email" class="editable" onblur="checkEmail()">
+        Enter Email
+    </div>
+    <div id="emailError" class="error"></div>
+
+    <!-- Button -->
+    <button onclick="submitData()">Submit</button>
+</div>
+
+<script>
+function getValue(id) {
+    return document.getElementById(id).innerText.trim();
+}
+
+function checkName() {
+    let name = getValue("name");
+    let error = document.getElementById("nameError");
+
+    if (name === "" || name === "Enter Name") {
+        error.innerText = "Name cannot be empty";
+        return false;
+    } else {
+        error.innerText = "";
+        return true;
+    }
+}
+
+function checkEmail() {
+    let email = getValue("email");
+    let error = document.getElementById("emailError");
+    let pattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+    if (!pattern.test(email)) {
+        error.innerText = "Invalid email format";
+        return false;
+    } else {
+        error.innerText = "";
+        return true;
+    }
+}
+
+function submitData() {
+    let n = checkName();
+    let e = checkEmail();
+
+    if (n && e) {
+        alert("Data Validated Successfully!");
+    } else {
+        alert("⚠️ Please correct errors");
+    }
+}
+</script>
+</body>
+</html>
